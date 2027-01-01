@@ -1,0 +1,457 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICONIC 2K27 - Participant Registration</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'images/logo-mark.webp' %}">
+    
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+    <style>
+#adults_count,
+#kids_count {
+    pointer-events: none;
+    user-select: none;
+    caret-color: transparent;
+}
+</style>
+</head>
+
+<body class="tc-bare">
+
+    <main id="main" class="tc-auth centered">
+
+        <section class="tc-auth-main">
+
+            <div class="tc-au-wrap">
+
+                <!-- Registration heading -->
+                <div class="tc-au-head text-center">
+                    <a class="tc-brand" href="#">
+                        <img src="{% static 'images/logo-mark.webp' %}"
+                             width="200"
+                             alt="ICONIC 2K27 Logo">
+                    </a>
+
+                    <h1>Participant Registration</h1>
+                </div>
+
+                <!-- Django messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger mb-3" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Registration form -->
+                <div class="card">
+
+                    <div class="card-body p-4">
+
+                        <form method="POST" action="{% url 'register' %}" id="registrationForm">
+
+                            {% csrf_token %}
+
+                            <!-- Full Name -->
+                            <div class="mb-3">
+
+                                <label for="full_name" class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       class="form-control form-control-lg"
+                                       id="full_name"
+                                       name="full_name"
+                                       placeholder="Enter your full name"
+                                       required>
+
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="mb-3">
+
+                                <label for="phone_number" class="form-label">
+                                    Phone Number
+                                </label>
+
+                                <div class="w-100">
+                                    <input type="tel"
+                                           class="form-control form-control-lg"
+                                           style="width: 100%;"
+                                           id="phone_number"
+                                           name="phone_number"
+                                           placeholder="Enter mobile number"
+                                           inputmode="numeric"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           required>
+                                </div>
+
+                                <input type="hidden"
+                                       id="country_code"
+                                       name="country_code"
+                                       value="+91">
+
+                                <div id="phoneFormatMessage"
+                                     class="text-danger small mt-1"
+                                     aria-live="polite"></div>
+
+                                <div id="phoneMessage"
+                                     class="text-danger small mt-1"
+                                     aria-live="polite"></div>
+
+                            </div>
+
+                            <!-- Additional Participants -->
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Will anyone else be joining you?
+                                </label>
+
+                                <div class="row mb-3">
+
+                                    <!-- Adults Count -->
+                                    <div class="col-6">
+
+                                        <label for="adults_count" class="form-label">
+                                            Adults
+                                        </label>
+
+                                        <div class="position-relative">
+
+                                            <input type="number"
+                                                   class="form-control form-control-lg text-center ps-5 pe-5"
+                                                   id="adults_count"
+                                                   name="adults_count"
+                                                   value="0"
+                                                   min="0"
+                                                   readonly
+                                                   required>
+
+                                            <button type="button"
+                                                    class="btn btn-sm border rounded-2 px-3 py-1 bg-light position-absolute top-50 start-0 translate-middle-y ms-2"
+                                                    onclick="changeCount('adults_count', -1, 1)">
+                                                −
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-sm border rounded-2 px-3 py-1 bg-light position-absolute top-50 end-0 translate-middle-y me-2"
+                                                    onclick="changeCount('adults_count', 1, 1)">
+                                                +
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Kids Count -->
+                                    <div class="col-6">
+
+                                        <label for="kids_count" class="form-label">
+                                            Kids
+                                        </label>
+
+                                        <div class="position-relative">
+
+                                            <input type="number"
+                                                   class="form-control form-control-lg text-center ps-5 pe-5"
+                                                   id="kids_count"
+                                                   name="kids_count"
+                                                   value="0"
+                                                   min="0"
+                                                   readonly
+                                                   required>
+
+                                            <button type="button"
+                                                    class="btn btn-sm border rounded-2 px-3 py-1 bg-light position-absolute top-50 start-0 translate-middle-y ms-2"
+                                                    onclick="changeCount('kids_count', -1, 0)">
+                                                −
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-sm border rounded-2 px-3 py-1 bg-light position-absolute top-50 end-0 translate-middle-y me-2"
+                                                    onclick="changeCount('kids_count', 1, 0)">
+                                                +
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Address -->
+                            <div class="mb-4">
+
+                                <label for="address" class="form-label">
+                                    Address
+                                </label>
+
+                                <textarea class="form-control"
+                                          id="address"
+                                          name="address"
+                                          rows="3"
+                                          placeholder="Enter your address"
+                                          required></textarea>
+
+                            </div>
+
+                            <!-- Submit button -->
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg w-100"
+                                    id="submitButton">
+                                Submit Registration
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <p class="tc-auth-foot mt-4">
+                    © 2026 ICONIC 2K27. All rights reserved.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- International phone input library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
+    <script>
+
+        const phoneInput = document.getElementById('phone_number');
+        const countryCodeInput = document.getElementById('country_code');
+
+        const registrationForm = document.getElementById('registrationForm');
+
+        const phoneFormatMessage = document.getElementById('phoneFormatMessage');
+        const phoneMessage = document.getElementById('phoneMessage');
+        const submitButton = document.getElementById('submitButton');
+
+        // Initialize country dropdown
+        const iti = window.intlTelInput(phoneInput, {
+            initialCountry: "in",
+            countryOrder: ["in", "ae"],
+            separateDialCode: true,
+            countrySearch: true,
+            nationalMode: true
+        });
+
+        phoneInput.parentElement.style.width = "100%";
+
+        // Set default country code
+        countryCodeInput.value = "+" + iti.getSelectedCountryData().dialCode;
+
+        let phoneExists = false;
+        let duplicateCheckTimer;
+        let checkVersion = 0;
+        let checkingPhone = false;
+
+        // Phone validation
+        function isValidPhone() {
+
+            const phone = phoneInput.value.trim();
+            const countryCode = countryCodeInput.value;
+
+            if (!/^[0-9]+$/.test(phone)) {
+                return false;
+            }
+
+            // Indian mobile validation
+            if (countryCode === '+91') {
+                return /^[6-9][0-9]{9}$/.test(phone);
+            }
+
+            // International mobile validation
+            return phone.length >= 4 &&
+                phone.length <= 15 &&
+                (countryCode + phone).replace('+', '').length <= 15;
+        }
+
+        // Validate phone while typing
+        function validatePhone() {
+
+            const phone = phoneInput.value.trim();
+
+            if (!phone) {
+                phoneFormatMessage.textContent = '';
+            } else if (!isValidPhone()) {
+
+                phoneFormatMessage.textContent =
+                    countryCodeInput.value === '+91'
+                        ? 'Please enter a valid 10-digit Indian mobile number.'
+                        : 'Please enter a valid mobile number.';
+
+            } else {
+                phoneFormatMessage.textContent = '';
+            }
+
+            updateSubmitButton();
+        }
+
+        // Update submit button
+        function updateSubmitButton() {
+
+            submitButton.disabled =
+                !isValidPhone() || phoneExists || checkingPhone;
+        }
+
+        // Check duplicate phone number
+        async function checkDuplicates() {
+
+            const phone = phoneInput.value.trim();
+            const countryCode = countryCodeInput.value;
+            const currentVersion = ++checkVersion;
+
+            phoneExists = false;
+            phoneMessage.textContent = '';
+
+            if (!isValidPhone()) {
+                checkingPhone = false;
+                updateSubmitButton();
+                return;
+            }
+
+            checkingPhone = true;
+            updateSubmitButton();
+
+            const params = new URLSearchParams();
+
+            params.append('phone', countryCode + phone);
+
+            try {
+
+                const response = await fetch(
+                    `{% url 'check_phone_email' %}?${params.toString()}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Phone check failed');
+                }
+
+                const data = await response.json();
+
+                if (
+                    currentVersion === checkVersion &&
+                    phoneInput.value.trim() === phone &&
+                    countryCodeInput.value === countryCode
+                ) {
+
+                    phoneExists = data.phone_exists;
+
+                    phoneMessage.textContent = phoneExists
+                        ? 'Phone number already exists.'
+                        : '';
+                }
+
+            } catch (error) {
+
+                console.error('Duplicate check failed:', error);
+
+            } finally {
+
+                if (currentVersion === checkVersion) {
+                    checkingPhone = false;
+                    updateSubmitButton();
+                }
+            }
+        }
+
+        // Duplicate checking after typing stops
+        function scheduleDuplicateCheck() {
+
+            clearTimeout(duplicateCheckTimer);
+
+            checkVersion++;
+            phoneExists = false;
+            phoneMessage.textContent = '';
+            checkingPhone = isValidPhone();
+
+            validatePhone();
+
+            if (isValidPhone()) {
+                duplicateCheckTimer = setTimeout(checkDuplicates, 400);
+            }
+        }
+
+        // Country code change
+        phoneInput.addEventListener('countrychange', function () {
+
+            countryCodeInput.value =
+                "+" + iti.getSelectedCountryData().dialCode;
+
+            scheduleDuplicateCheck();
+        });
+
+        // Phone input event
+        phoneInput.addEventListener('input', function () {
+            scheduleDuplicateCheck();
+        });
+
+        // Check when leaving phone field
+        phoneInput.addEventListener('blur', function () {
+
+            clearTimeout(duplicateCheckTimer);
+            validatePhone();
+            checkDuplicates();
+        });
+
+        // Form submission
+        // Form submission
+registrationForm.addEventListener('submit', function (event) {
+
+    if (!isValidPhone() || phoneExists || checkingPhone) {
+        event.preventDefault();
+        validatePhone();
+        updateSubmitButton();
+        return;
+    }
+
+    submitButton.disabled = true;
+
+    submitButton.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"
+              role="status"
+              aria-hidden="true"></span>
+        Please wait...
+    `;
+});
+
+        // Initial button state
+        updateSubmitButton();
+
+        // Adults and Kids counter
+        function changeCount(id, change, minimum) {
+
+            const input = document.getElementById(id);
+
+            let count = parseInt(input.value) || 0;
+
+            count = Math.max(minimum, count + change);
+
+            input.value = count;
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICONIC 2K27 - Admin Dashboard</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'images/logo-mark.webp' %}">
+    
+
+    <!-- Subar theme CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body class="tc-app">
+
+    <!-- Main dashboard sidebar -->
+    <aside class="tc-sidebar">
+
+        <!-- Sidebar brand -->
+        <div class="tc-sidebar-head">
+            <a class="tc-brand" href="#">
+                <img src="{% static 'images/logo-mark.webp' %}"
+                     width="150"
+                     alt="ICONIC 2K27 Logo">
+            </a>
+        </div>
+
+        <!-- Sidebar navigation -->
+        <nav class="tc-nav">
+
+            <div class="tc-nav-section">Main Menu</div>
+
+            <ul class="tc-nav-list">
+
+                <li class="tc-nav-item">
+                    <a href="{% url 'biz_admin_dashboard' %}" class="tc-nav-link active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="tc-nav-item">
+                    <a href="{% url 'registrations_list' %}" class="tc-nav-link">
+                        <i class="fa-solid fa-users"></i>
+                        <span>All Registrations</span>
+                    </a>
+                </li>
+
+                <li class="tc-nav-item">
+                    <a href="{% url 'filtering' %}" class="tc-nav-link">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Filtering</span>
+                    </a>
+                </li>
+                <li class="tc-nav-item">
+                    <a href="{% url 'scanner_management' %}" class="tc-nav-link">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Scanner Management</span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="tc-nav-section">Account</div>
+
+            <!-- Logout form -->
+            <form method="POST" action="{% url 'biz_admin_logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="tc-nav-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main dashboard content -->
+    <main class="tc-main">
+
+        <!-- Top navigation bar -->
+        <header class="tc-topbar">
+            <h5 class="mb-0">Admin Dashboard</h5>
+
+            <div class="tc-topbar-actions">
+                <span class="text-secondary small">Super Admin</span>
+            </div>
+        </header>
+
+        <div class="tc-content">
+
+            <!-- Dashboard heading -->
+            <div class="tc-page-header">
+                <div class="tc-page-heading">
+                    <h1>Welcome, Super Admin!</h1>
+                    <p class="tc-page-subtitle">
+                        Registration Management Dashboard
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <!-- Total Participants -->
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary">Total Participants</span>
+
+                                <span class="rounded-circle p-3"
+                                    style="background: var(--tc-active-bg); color: var(--tc-primary);">
+                                    <i class="fa-solid fa-people-group fa-lg"></i>
+                                </span>
+                            </div>
+
+                            <h2 class="mb-0">{{ total_participants|default:0 }}</h2>
+
+                            <small class="text-secondary">
+                               Total Participants
+                            </small>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Total Registrations -->
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary">Total Registrations</span>
+
+                                <span class="rounded-circle p-3"
+                                    style="background: var(--tc-active-bg); color: var(--tc-primary);">
+                                    <i class="fa-solid fa-users fa-lg"></i>
+                                </span>
+                            </div>
+
+                            <h2 class="mb-0">{{ total_registrations|default:0 }}</h2>
+
+                            <small class="text-secondary">
+                                Total registered participants
+                            </small>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Total Adults -->
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary">Adults</span>
+
+                                <span class="rounded-circle p-3"
+                                    style="background: var(--tc-active-bg); color: var(--tc-primary);">
+                                    <i class="fa-solid fa-user fa-lg"></i>
+                                </span>
+                            </div>
+
+                            <h2 class="mb-0">{{ total_adults|default:0 }}</h2>
+
+                            <small class="text-secondary">
+                                Adults Accompanying
+                            </small>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Total Kids -->
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary">Kids</span>
+
+                                <span class="rounded-circle p-3"
+                                    style="background: var(--tc-active-bg); color: var(--tc-primary);">
+                                    <i class="fa-solid fa-child fa-lg"></i>
+                                </span>
+                            </div>
+
+                            <h2 class="mb-0">{{ total_kids|default:0 }}</h2>
+
+                            <small class="text-secondary">
+                                Kids Accompanying
+                            </small>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- Recent registrations table -->
+            <div class="card">
+
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                    <div>
+                        <h5 class="mb-1">Recent Registrations</h5>
+                        <small class="text-secondary">
+                            Latest participant registration details
+                        </small>
+                    </div>
+
+                    <a href="{% url 'registrations_list' %}" class="btn btn-primary btn-sm">
+                        View All Registrations
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Phone Number</th>
+                                    <th>Adults</th>
+                                    <th>Kids</th>
+                                    <th>Registration Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for registration in recent_registrations %}
+
+                                <tr>
+                                    <td>{{ registration.full_name }}</td>
+                                    <td>{{ registration.phone_number }}</td>
+                                    <td>{{ registration.adults_count|default:0 }}</td>
+                                    <td>{{ registration.kids_count|default:0 }}</td>
+                                    <td>{{ registration.created_at|date:"d-m-Y H:i" }}</td>
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="5" class="text-center text-secondary py-4">
+                                        No registrations found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
